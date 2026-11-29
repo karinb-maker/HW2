@@ -1,5 +1,8 @@
 package il.ac.tau.cs.software1.bigram;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.Locale;
 
@@ -78,9 +81,40 @@ public class BigramModel {
      * @post: mVocabulary = prev(mVocabulary)
      * @post: mBigramCounts = prev(mBigramCounts)
      */
-    public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+    public String[] buildVocabularyIndex(String fileName) throws IOException { 
+        String path = fileName;
+        String[] tokens = path.trim().split("\\s+");
+
+        File fromFile = new File(tokens[0]);
+        BufferedReader bufferedReader = new BufferedReader(new FileReader(fromFile));
+        String line;
+        String[] vocab = new String[MAX_VOCABULARY_SIZE];
+        int count =0;
+
+        while ((line = bufferedReader.readLine()) != null) {
+          String[] arrLine = line.trim().split("\\s+");
+          for (String s : arrLine ){
+            s = normalizeWord(s);
+            if (s!= null){
+                 int index = findIndex(vocab,s);
+             if (index == ELEMENT_NOT_FOUND){
+                //new word
+                vocab[count] = s;
+                if (count == MAX_VOCABULARY_SIZE){
+                     return vocab;}
+                count ++;
+             }
+            }
+          }
+
+        }
+         bufferedReader.close();
+         String[] vocabTrim = new String[count];
+
+         for (int i=0; i< count; i++){
+            vocabTrim[i] = vocab[i];
+         }
+        return vocabTrim;
     }
 
     /*
