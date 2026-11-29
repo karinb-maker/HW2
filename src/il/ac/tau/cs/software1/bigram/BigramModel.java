@@ -1,8 +1,10 @@
 package il.ac.tau.cs.software1.bigram;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Locale;
 
@@ -82,10 +84,9 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { 
-        String path = fileName;
-        String[] tokens = path.trim().split("\\s+");
+       
 
-        File fromFile = new File(tokens[0]);
+        File fromFile = new File(fileName);
         BufferedReader bufferedReader = new BufferedReader(new FileReader(fromFile));
         String line;
         String[] vocab = new String[MAX_VOCABULARY_SIZE];
@@ -125,10 +126,8 @@ public class BigramModel {
         int count = vocabulary.length;
         int [][] countArr = new int[count][count];
 
-        String path = fileName;
-        String[] tokens = path.trim().split("\\s+");
-
-        File fromFile = new File(tokens[0]);
+        File fromFile = new File(fileName);
+    
         BufferedReader bufferedReader = new BufferedReader(new FileReader(fromFile));
         String line;
 
@@ -157,7 +156,57 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        createCountFile(fileName);
+        createVocFile(fileName);
+       
+    }
+
+    protected void createVocFile(String fileName) throws IOException{
+        File fileVoc = new File(fileName + VOC_FILE_SUFFIX);
+        int len = mVocabulary.length;
+
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(fileVoc));
+        bufferedWriter.write(len + " words" +"\r\n"  );
+
+        StringBuilder sb = new StringBuilder("i,w");
+
+        for (int i = 0; i < len; i++) {
+            // for each word
+            sb.replace(0, 0, String.valueOf(i));
+            sb.replace(2,-1, mVocabulary[i]);
+            bufferedWriter.write(sb.toString()+"\r\n"  );
+   
+        }
+        bufferedWriter.close();
+    }
+
+     protected void createCountFile(String fileName) throws IOException{
+        
+    File fileCount = new File(fileName + COUNTS_FILE_SUFFIX);
+        int len = mBigramCounts.length;
+
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(fileCount));
+        
+        StringBuilder sb = new StringBuilder("1,2:c");
+
+        for (int i = 0; i < len; i++) {
+            // for each row
+            for (int k=0; k< len; k++){
+                if ( mBigramCounts[i][k]!= 0 ){
+                    // there is something
+                    sb.replace(0, 0, String.valueOf(i));
+                    sb.replace(2, 2, String.valueOf(k));
+                    sb.replace(4, -1, String.valueOf(mBigramCounts[i][k]));
+                    bufferedWriter.write(sb.toString()+"\r\n"  );
+
+
+                }
+            }
+            
+   
+        }
+        bufferedWriter.close();
+
     }
 
     /*
