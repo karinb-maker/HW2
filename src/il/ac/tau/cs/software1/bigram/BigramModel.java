@@ -216,8 +216,54 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        // TODO: implement
+        File vocFile = new File(fileName+ VOC_FILE_SUFFIX);
+        File countFile = new File(fileName+ COUNTS_FILE_SUFFIX);
+    
+        BufferedReader brVoc = new BufferedReader(new FileReader(vocFile));
+        BufferedReader brCount = new BufferedReader(new FileReader(countFile));
+        
+        String line;
+        line = brVoc.readLine();
+        int len = line.charAt(0);
+        // number of words
+        this.mVocabulary = loadVoc(brVoc, len);
+        this.mBigramCounts = loadCount(brCount,len);
+        
+
     }
+
+    protected int[][] loadCount (BufferedReader brCount,  int len) throws IOException{
+        int[][] arr = new int[len][len];
+        String line;
+
+        while ((line = brCount.readLine()) != null) {
+          String[] arrLine = line.trim().split("\\s+");
+          int index1= Integer.getInteger(arrLine[0]);
+          int index2= Integer.getInteger(arrLine[1]);
+          int count = Integer.getInteger(arrLine[2]);
+          arr[index1][index2] = count;
+        }
+        brCount.close();
+        return arr;
+    }
+
+    protected String[] loadVoc (BufferedReader brVoc,  int count) throws IOException{
+        String[] arr = new String[count];
+        String line;
+
+        while ((line = brVoc.readLine()) != null) {
+          String[] arrLine = line.trim().split("\\s+");
+          int index= Integer.getInteger(arrLine[0]);
+          arr[index] = arrLine[-1];
+        
+
+        }
+      brVoc.close();
+      return arr;
+    }
+
+    
+
 
     /*
      * @pre: sentence is in lowercase
