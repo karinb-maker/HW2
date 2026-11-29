@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Locale;
 
 public class BigramModel {
@@ -224,6 +225,15 @@ public class BigramModel {
         
         String line;
         line = brVoc.readLine();
+        String[] arrLine = line.trim().split("\\s+");
+        int len=0;
+        len = Integer.parseInt(arrLine[0]);
+        mVocabulary = loadVoc(brVoc, len);
+        mBigramCounts = loadCount(brCount, len);
+        System.out.println(Arrays.toString( mVocabulary)); 
+
+
+
 
     }
 
@@ -233,9 +243,9 @@ public class BigramModel {
 
         while ((line = brCount.readLine()) != null) {
           String[] arrLine = line.trim().split("\\s+");
-          int index1= Integer.getInteger(arrLine[0]);
-          int index2= Integer.getInteger(arrLine[1]);
-          int count = Integer.getInteger(arrLine[2]);
+          int index1 = Integer.parseInt(arrLine[0]);
+          int index2 = Integer.parseInt(arrLine[1]);
+          int count = Integer.parseInt(arrLine[2]);
           arr[index1][index2] = count;
         }
         brCount.close();
@@ -248,11 +258,13 @@ public class BigramModel {
 
         while ((line = brVoc.readLine()) != null) {
           String[] arrLine = line.trim().split("\\s+");
-          int index= Integer.getInteger(arrLine[0]);
-          arr[index] = arrLine[-1];
-        
-
-        }
+           
+          int index =0;
+          try {
+            index = Integer.parseInt(arrLine[0].trim());
+         } catch (NumberFormatException e) {}
+          arr[index] = arrLine[1];
+          }
       brVoc.close();
       return arr;
     }
