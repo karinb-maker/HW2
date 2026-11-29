@@ -94,27 +94,30 @@ public class BigramModel {
 
         while ((line = bufferedReader.readLine()) != null) {
           String[] arrLine = line.trim().split("\\s+");
+
           for (String s : arrLine ){
             s = normalizeWord(s);
             if (s!= null){
                  int index = findIndex(vocab,s);
              if (index == ELEMENT_NOT_FOUND){
                 //new word
-                vocab[count] = s;
+                count ++;
+                vocab[count-1] = s;
                 if (count == MAX_VOCABULARY_SIZE){
                      return vocab;}
-                count ++;
+              
              }
             }
           }
 
         }
-         bufferedReader.close();
+         
          String[] vocabTrim = new String[count];
 
          for (int i=0; i< count; i++){
             vocabTrim[i] = vocab[i];
          }
+        bufferedReader.close();
         return vocabTrim;
     }
 
@@ -146,7 +149,7 @@ public class BigramModel {
           }
 
         }
-         bufferedReader.close();
+        bufferedReader.close();
 
         return countArr;
     }
@@ -172,9 +175,9 @@ public class BigramModel {
 
         for (int i = 0; i < len; i++) {
             // for each word
-            sb.replace(0, 0, String.valueOf(i));
-            sb.replace(2,-1, mVocabulary[i]);
-            bufferedWriter.write(sb.toString()+"\r\n"  );
+            sb.replace(0, 1, String.valueOf(i));
+            sb.replace(2,sb.length(), mVocabulary[i]);
+            bufferedWriter.write(sb+"\r\n"  );
    
         }
         bufferedWriter.close();
@@ -194,11 +197,11 @@ public class BigramModel {
             for (int k=0; k< len; k++){
                 if ( mBigramCounts[i][k]!= 0 ){
                     // there is something
-                    sb.replace(0, 0, String.valueOf(i));
-                    sb.replace(2, 2, String.valueOf(k));
-                    sb.replace(4, -1, String.valueOf(mBigramCounts[i][k]));
-                    bufferedWriter.write(sb.toString()+"\r\n"  );
-
+                    
+                    sb.replace(0, 1, String.valueOf(i));
+                    sb.replace(2, 3, String.valueOf(k));
+                    sb.replace(4,sb.length(), String.valueOf(mBigramCounts[i][k]));
+                    bufferedWriter.write(sb+"\r\n"  );
 
                 }
             }
