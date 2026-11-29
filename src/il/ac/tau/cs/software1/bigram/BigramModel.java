@@ -222,18 +222,6 @@ public class BigramModel {
     
         BufferedReader brVoc = new BufferedReader(new FileReader(vocFile));
         BufferedReader brCount = new BufferedReader(new FileReader(countFile));
-        
-        String line;
-        line = brVoc.readLine();
-        String[] arrLine = line.trim().split("\\s+");
-        int len=0;
-        len = Integer.parseInt(arrLine[0]);
-        mVocabulary = loadVoc(brVoc, len);
-        mBigramCounts = loadCount(brCount, len);
-        System.out.println(Arrays.toString( mVocabulary)); 
-
-
-
 
     }
 
