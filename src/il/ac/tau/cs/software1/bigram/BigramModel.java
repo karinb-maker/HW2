@@ -114,7 +114,6 @@ public class BigramModel {
         }
          
          String[] vocabTrim = new String[count];
-
          for (int i=0; i< count; i++){
             vocabTrim[i] = vocab[i];
          }
@@ -217,11 +216,6 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        File vocFile = new File(fileName + VOC_FILE_SUFFIX);
-        File countFile = new File(fileName + COUNTS_FILE_SUFFIX);
-    
-        BufferedReader brVoc = new BufferedReader(new FileReader(vocFile));
-        BufferedReader brCount = new BufferedReader(new FileReader(countFile));
 
     }
 
