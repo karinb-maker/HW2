@@ -184,7 +184,7 @@ public class BigramModel {
         bufferedWriter.close();
     }
 
-     protected void createCountFile(String fileName) throws IOException{
+    protected void createCountFile(String fileName) throws IOException{
         
     File fileCount = new File(fileName + COUNTS_FILE_SUFFIX);
         int len = mBigramCounts.length;
@@ -224,40 +224,6 @@ public class BigramModel {
         BufferedReader brCount = new BufferedReader(new FileReader(countFile));
 
     }
-
-    protected int[][] loadCount (BufferedReader brCount,  int len) throws IOException{
-        int[][] arr = new int[len][len];
-        String line;
-
-        while ((line = brCount.readLine()) != null) {
-          String[] arrLine = line.trim().split("\\s+");
-          int index1 = Integer.parseInt(arrLine[0]);
-          int index2 = Integer.parseInt(arrLine[1]);
-          int count = Integer.parseInt(arrLine[2]);
-          arr[index1][index2] = count;
-        }
-        brCount.close();
-        return arr;
-    }
-
-    protected String[] loadVoc (BufferedReader brVoc,  int count) throws IOException{
-        String[] arr = new String[count];
-        String line;
-
-        while ((line = brVoc.readLine()) != null) {
-          String[] arrLine = line.trim().split("\\s+");
-           
-          int index =0;
-          try {
-            index = Integer.parseInt(arrLine[0].trim());
-         } catch (NumberFormatException e) {}
-          arr[index] = arrLine[1];
-          }
-      brVoc.close();
-      return arr;
-    }
-
-    
 
 
     /*
