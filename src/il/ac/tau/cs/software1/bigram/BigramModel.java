@@ -216,19 +216,14 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        File vocFile = new File(fileName+ VOC_FILE_SUFFIX);
-        File countFile = new File(fileName+ COUNTS_FILE_SUFFIX);
+        File vocFile = new File(fileName + VOC_FILE_SUFFIX);
+        File countFile = new File(fileName + COUNTS_FILE_SUFFIX);
     
         BufferedReader brVoc = new BufferedReader(new FileReader(vocFile));
         BufferedReader brCount = new BufferedReader(new FileReader(countFile));
         
         String line;
         line = brVoc.readLine();
-        int len = line.charAt(0);
-        // number of words
-        this.mVocabulary = loadVoc(brVoc, len);
-        this.mBigramCounts = loadCount(brCount,len);
-        
 
     }
 
