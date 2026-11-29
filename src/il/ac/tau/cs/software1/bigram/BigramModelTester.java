@@ -42,6 +42,10 @@ public class BigramModelTester {
         if (counts[1][2] != 3) { // count of "all you"
             System.out.println("Error 2.2");
         }
+        else{
+            System.out.println("2 ok!");
+        }
+
 
         sG.initModel(ALL_YOU_NEED_FILENAME);
         sG.saveModel(ALL_YOU_NEED_MODEL_DIR);
