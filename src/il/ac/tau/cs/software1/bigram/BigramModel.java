@@ -227,8 +227,21 @@ public class BigramModel {
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
+        String[] arr = sentence.trim().split("\\s+");
+        for (int i=0; i< arr.length -1; i++){
+            int index1 = findIndex(mVocabulary, normalizeWord(arr[i]));
+            int index2 = findIndex(mVocabulary, normalizeWord(arr[i+1]));
+
+            if (index1 ==ELEMENT_NOT_FOUND || index2 == ELEMENT_NOT_FOUND){
+                return false;
+            }
+            if ( mBigramCounts[index1][index2] == 0){
+                return false;
+
+            }
+
+        }
+        return true;
     }
 
     ///////////////////////////////////////////////////////////////////////////
