@@ -37,7 +37,7 @@ public class NaiveInventory implements Inventory {
 
 	@Override
 	public float getTotalWeight() {
-		int weight =0;
+		float weight =0;
 		for (Collectible c: arr){
 			weight += c.getWeight();
 		}
