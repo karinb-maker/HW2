@@ -4,6 +4,7 @@ import il.ac.tau.cs.software1.components.ImageComponent;
 import il.ac.tau.cs.software1.core.*;
 import il.ac.tau.cs.software1.inventory.Collectible;
 import il.ac.tau.cs.software1.inventory.InventoryComponent;
+import il.ac.tau.cs.software1.inventory.NaiveInventory;
 import il.ac.tau.cs.software1.math.Vector2;
 
 public class PacmanPlayer extends PacmanGameObject {
@@ -45,14 +46,33 @@ public class PacmanPlayer extends PacmanGameObject {
 		else if (other instanceof PacmanBonus) {
 			PacmanBonus bonus = (PacmanBonus) other;
 			
-			
 			// Instead of eating (destroying) the bonus, the player should stash it in the inventory,
 			// but only if it is not too heavy to carry. See the assignment for the exact rules.
-			addScore(bonus.bonusScore);
-			other.destroy();
+
+			//check if not too heavy
+			float bonusWeight = ((PacmanBonusDot) bonus).getWeight();
+			NaiveInventory naiveInventory =  (NaiveInventory) inventComp.getInventory();
+			float totWeight = naiveInventory.getTotalWeight();
+			float maxWeight = inventComp.getMaxWeight();
+
+
+			if (bonusWeight + totWeight <= maxWeight){
+				// can take it
+				addScore(bonus.bonusScore);
+				//added score 
+
+				Collectible collectible = (Collectible) other;
+				naiveInventory.collect(collectible);
+				//collected
+				bonus.getTransformComponent().position = inventComp.getInventoryPosition();
+				
+				
+			}
+			
+		
 			
 			// Hint: every PacmanBonus is also a Collectible
-			Collectible collectible = (Collectible) other;
+			
 		}
 	}
 	
